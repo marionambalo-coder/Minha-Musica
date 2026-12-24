@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Minha Música</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+button {
+  background: #1db954;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  margin: 5px;
+}
+.musica {
+  background: #222;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎵 Minha Música</h1>
+<p>Feito por Mário Nambalo</p>
+
+<h3 id="nome">Escolhe uma música</h3>
+
+<button onclick="tocar()">▶ Tocar</button>
+<button onclick="pausar()">⏸ Pausar</button>
+
+<div class="musica" onclick="escolher(0)">Música 1</div>
+<div class="musica" onclick="escolher(1)">Música 2</div>
+<div class="musica" onclick="escolher(2)">Música 3</div>
+
+<audio id="player"></audio>
+
+<script>
+let musicas = [
+  "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+  "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+  "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+];
+
+let nomes = ["Música 1", "Música 2", "Música 3"];
+let atual = 0;
+let player = document.getElementById("player");
+
+function escolher(numero) {
+  atual = numero;
+  player.src = musicas[atual];
+  document.getElementById("nome").innerText = nomes[atual];
+  player.play();
+}
+
+function tocar() {
+  if (!player.src) {
+    escolher(0);
+  } else {
+    player.play();
+  }
+}
+
+function pausar() {
+  player.pause();
+}
+</script>
+
+</body>
+</html>
