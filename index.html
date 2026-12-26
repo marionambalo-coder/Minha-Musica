@@ -76,3 +76,251 @@ function pausar() {
 
 </body>
 </html>
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075e54">
+<meta name="description" content="NambaloChat: conversa com amigos e família, envia mensagens, fotos e áudio." >
+<meta name="author" content="Mário Nambalo">
+<meta property="og:title" content="NambaloChat">
+<meta property="og:description" content="Aplicativo de mensagens criado por Mário Nambalo, em Angola.">
+<meta property="og:image" content="https://marionambalo-coder.github.io/NambaloChat/IMG-20261225-WA0190%20(1).jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>NambaloChat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#ece5dd;color:#222}
+button{border:0;border-radius:8px;background:#075e54;color:#fff;padding:10px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}input,textarea,select{padding:11px;border:1px solid #ccc;border-radius:8px;width:100%;margin:5px 0;font:inherit}
+#login{max-width:380px;margin:35px auto;background:#fff;padding:22px;border-radius:14px}
+#app{display:none;height:100dvh;flex-direction:column}header{background:#075e54;color:#fff;padding:10px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+header strong{flex:1}header button{padding:8px}#layout{display:flex;flex:1;min-height:0}
+aside{width:280px;background:#fff;overflow:auto;padding:10px;border-right:1px solid #ddd}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}#chatTitle{padding:11px;background:#f6f6f6;font-weight:bold}
+#messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;background:#fff;padding:10px;border-radius:12px;overflow-wrap:anywhere;position:relative}
+.mine{align-self:flex-end;background:#dcf8c6}.msg img,.msg video{max-width:260px;width:100%;border-radius:8px}.msg audio{max-width:250px;width:100%}
+.meta{font-size:11px;color:#26766b;margin-top:5px;text-align:right}.user{padding:10px;border-bottom:1px solid #eee;cursor:pointer;overflow-wrap:anywhere}
+.user:hover{background:#e5f5ef}.online{color:#16833b;font-size:11px}.offline{color:#777;font-size:11px}
+#composer{display:flex;gap:5px;padding:8px;background:#f2f2f2;align-items:center}#composer input{flex:1;margin:0;min-width:0}
+.panel{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:15px}
+.box{background:#fff;border-radius:12px;padding:18px;width:100%;max-width:440px;max-height:90%;overflow:auto}
+.row{display:flex;gap:6px}.row>*{flex:1}.small{font-size:12px;color:#666}
+#callPanel{color:#fff;text-align:center}#callPanel video{width:100%;max-height:35vh;background:#222;border-radius:10px}
+.avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:7px;background:#ddd}
+.actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.actions button{font-size:11px;padding:6px}
+#typing{font-size:12px;color:#26766b;padding:0 12px 5px}
+@media(max-width:650px){#layout{position:relative}aside{width:100%;padding:8px}#main{display:none;width:100%}#app.chat-open #sidebar{display:none}#app.chat-open #main{display:flex}#backBtn{display:inline-block!important}header{font-size:12px}header button{padding:7px 5px;font-size:11px}#composer{gap:3px}#composer button{padding:8px 6px}.msg{max-width:92%}.user{font-size:12px;padding:8px 4px}}
+body{background:#fff;color:#111b21}
+header{background:#fff;color:#111b21;box-shadow:none;padding:14px 16px}
+#hello{font-size:0}
+#hello::after{content:"NambaloChat";font-size:24px;font-weight:700;color:#1da851}
+header button{background:#fff;color:#111b21;padding:8px 6px;font-size:14px}
+#layout{background:#fff}
+#sidebar{background:#fff;padding:6px 0 90px}
+#search{width:calc(100% - 32px);margin:8px 16px;background:#f0f2f5;border:0;border-radius:24px;padding:12px 16px;font-size:16px}
+#sidebar h4{display:none}
+.item{padding:10px 16px;border:0;gap:12px}
+.avatar{width:50px;height:50px;flex:0 0 50px;font-size:20px}
+.item small{color:#667781}
+.badge{background:#25d366;color:#fff}
+#sidebar>button{background:#fff!important;color:#111b21!important;width:100%;text-align:left;padding:16px;border-radius:0;border-bottom:1px solid #e9edef;font-size:16px}
+#sidebar>button:last-of-type{display:none}
+.msg.me{background:#d9fdd3;color:#111b21}
+.msg.them{background:#fff;color:#111b21}
+button{background:#25d366}header b{font-size:0!important}
+header b::after{content:"NambaloChat";font-size:24px;font-weight:700;color:#1da851}
+.item{position:relative;padding-left:78px;min-height:50px}
+.item::before{content:"👤";position:absolute;left:16px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:#dfe5e7;display:flex;align-items:center;justify-content:center;font-size:24px}
+.item button{padding:6px 12px;border-radius:16px;font-size:14px}body::after{content:"💬 Conversas    ⭕ Atualizações    👥 Comunidades    📞 Chamadas";position:fixed;left:0;right:0;bottom:0;background:#fff;color:#111b21;font-size:12px;text-align:center;padding:14px 4px 18px;border-top:1px solid #e9edef;z-index:50}
+#sidebar::after{content:"＋";position:fixed;right:18px;bottom:86px;width:56px;height:56px;border-radius:16px;background:#25d366;color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px #0004;z-index:51}
+#sidebar{padding-bottom:150px}#sidebar::before{content:"NambaloChat                         📷   ⋮";position:fixed;top:0;left:0;right:0;background:#fff;color:#008069;font-size:22px;font-weight:700;padding:16px;z-index:52}
+#sidebar{padding-top:72px}#sidebar{padding-top:6px}
+#sidebar::before{white-space:pre;content:"NambaloChat                      " url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23111b21" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>') "  ⋮"}body::after,#sidebar::after{pointer-events:none}
+body:focus-within::after{display:none}
+body:focus-within #sidebar::after{display:none}body:has(#sidebar.hidden)::after,body:has(#sidebar[style*="display: none"])::after,body:has(#sidebar[style*="display:none"])::after,body:has(.chat-open)::after{display:none}#sidebar button{display:none!important}#usersList,#userList,#contactsList,#allUsers,#users{display:none!important}#sidebar>*:last-child{display:none!important}</style>
+</head>
+<body>
+<section id="login">
+<h2>NambaloChat 💬</h2>
+<input id="regName" placeholder="Nome (para criar conta)">
+<input id="email" type="email" placeholder="E-mail" autocomplete="username">
+<input id="password" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password">
+<div class="row"><button onclick="login()">Entrar</button><button onclick="register()">Criar conta</button></div>
+<button style="width:100%;margin-top:7px;background:#777" onclick="resetPassword()">Recuperar senha</button>
+<p id="loginError" role="alert"></p>
+</section>
+
+<section id="app">
+<header><strong id="greeting">NambaloChat</strong><button onclick="showProfile()">👤 Perfil</button><button onclick="newGroup()">👥 Grupo</button><button onclick="logout()">Sair</button></header>
+<div id="layout">
+<aside id="sidebar">
+<input id="search" placeholder="Pesquisar pessoas/grupos" oninput="searchUsers()">
+<h4>Conversas</h4><div id="chatsList"></div>
+<button style="width:100%;margin:6px 0;background:#47796f" onclick="openLegacyHistory()">🌍 Conversa Geral · histórico antigo</button>
+<h4>Pessoas</h4><div id="people"></div>
+<button style="width:100%;margin-top:8px" onclick="loadChats()">Atualizar conversas</button>
+</aside>
+<div id="main">
+<div id="chatTitle"><button id="backBtn" onclick="backToChats()" style="display:none;background:#777;margin-right:7px">← Voltar</button><img id="chatAvatar" class="avatar" alt=""><span id="chatName">Escolhe uma pessoa ou grupo</span><div id="chatPresence" class="small"></div></div>
+<div id="messages"></div><div id="typing"></div>
+<div id="composer">
+<button title="Anexar ficheiro" onclick="document.getElementById('media').click()">📎</button>
+<input id="media" type="file" accept="image/*,video/*,audio/*" hidden onchange="sendMedia(this)">
+<button title="Gravar áudio" id="recordBtn" onclick="toggleRecording()">🎙️</button>
+<input id="text" placeholder="Escreve uma mensagem..." oninput="setTyping()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendText()}">
+<button onclick="sendText()">➤</button><button title="Chamada de voz" onclick="startCall(false)">📞</button><button title="Videochamada" onclick="startCall(true)">📹</button>
+</div></div></div></section>
+
+<div class="panel" id="profilePanel"><div class="box"><h3>Perfil</h3><p id="profileEmail"></p><input id="profileName" placeholder="Nome"><label>Foto de perfil</label><input id="profilePhoto" type="file" accept="image/*"><div class="row"><button onclick="saveProfile()">Guardar</button><button onclick="closePanel('profilePanel')" style="background:#777">Fechar</button></div></div></div>
+<div class="panel" id="groupPanel"><div class="box"><h3>Criar grupo</h3><input id="groupName" placeholder="Nome do grupo"><p class="small">Seleciona os participantes.</p><div id="groupMembers"></div><div class="row"><button onclick="createGroup()">Criar</button><button onclick="closePanel('groupPanel')" style="background:#777">Cancelar</button></div></div></div>
+<div class="panel" id="callPanel"><div class="box"><h3 id="callTitle">Chamada</h3><video id="remoteVideo" autoplay playsinline></video><video id="localVideo" autoplay muted playsinline></video><p id="callStatus">A ligar…</p><button onclick="endCall()" style="background:#b3261e">Terminar chamada</button></div></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,addDoc,getDoc,getDocs,query,where,onSnapshot,orderBy,updateDoc,deleteDoc,serverTimestamp,arrayUnion,arrayRemove,limit} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+import {getDatabase,ref as dbref,set,onDisconnect,onValue,serverTimestamp as rtdbTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// Mantém a configuração do projeto Firebase fornecida.
+const firebaseConfig={
+ apiKey:"AIzaSyDybIu-2LnlZHA7Nn9-oBz00ksfh42F07o",
+ authDomain:"nambalochat.firebaseapp.com",
+ projectId:"nambalochat",
+ storageBucket:"nambalochat.firebasestorage.app",
+ messagingSenderId:"544718261093",
+ appId:"1:544718261093:web:92b37ae3979d57f6ce6f8c",
+ databaseURL:"https://nambalochat-default-rtdb.firebaseio.com"
+};
+const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),storage=getStorage(fb),rtdb=getDatabase(fb);
+async function upCloud(file){const fd=new FormData();fd.append("file",file);fd.append("upload_preset","site_upload");const r=await fetch("https://api.cloudinary.com/v1_1/f2ci6brl/auto/upload",{method:"POST",body:fd});const j=await r.json();if(!j.secure_url)throw new Error("upload");return j.secure_url;}let me=null,currentChat=null,currentChatData=null,stopMessages=null,stopChats=null,stopPresence=[],stopTyping=null,stopIncoming=null,stopChatPresence=null,presenceRef=null,typingDisconnect=null;
+let peer=null,localStream=null,callDoc=null,callListeners=[],pendingIce=[],recorder=null,recordChunks=[],typingTimer=null;
+const $=id=>document.getElementById(id),say=m=>alert(m);
+const userRef=uid=>doc(db,"users",uid);
+const chatRef=id=>doc(db,"chats",id);
+const safeName=u=>u.displayName||u.email||"Utilizador";
+function chatId(a,b){return [a,b].sort().join("_")}
+function cleanListeners(){stopPresence.forEach(fn=>fn());stopPresence=[]}
+function closeCallListeners(){callListeners.forEach(fn=>fn());callListeners=[]}
+function backToChats(){document.getElementById("app").classList.remove("chat-open")}
+window.backToChats=backToChats;
+function iceServers(){
+ // STUN funciona sem credenciais. Para redes restritivas, preencher TURN com credenciais do teu fornecedor.
+ const servers=[{urls:["stun:stun.l.google.com:19302"]}];
+ const turnUrl=""; const turnUsername=""; const turnCredential="";
+ if(turnUrl&&turnUsername&&turnCredential)servers.push({urls:turnUrl,username:turnUsername,credential:turnCredential});
+ return servers;
+}
+async function addRemoteIce(candidate){if(!peer||!candidate)return;if(peer.remoteDescription)await peer.addIceCandidate(new RTCIceCandidate(candidate));else pendingIce.push(candidate)}
+async function flushRemoteIce(){if(!peer||!peer.remoteDescription)return;for(const c of pendingIce.splice(0))await peer.addIceCandidate(new RTCIceCandidate(c)).catch(console.warn)}
+
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("loginError").textContent="Falha no login. Confirma o e-mail e a senha."}};
+window.register=async()=>{
+ const n=$("regName").value.trim(),email=$("email").value.trim(),password=$("password").value;
+ if(!n)return say("Escreve o teu nome.");
+ if(password.length<6)return say("A senha deve ter pelo menos 6 caracteres.");
+ try{const c=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(c.user,{displayName:n});
+ await setDoc(userRef(c.user.uid),{uid:c.user.uid,name:n,email:c.user.email,photo:"",blocked:[],createdAt:serverTimestamp()});
+ }catch(e){$("loginError").textContent="Não foi possível criar a conta: "+(e.code||"verifica os dados e a ligação.")}};
+window.resetPassword=async()=>{try{await sendPasswordResetEmail(auth,$("email").value.trim());say("Se o e-mail estiver registado, receberás uma mensagem para recuperar a senha.")}catch(e){say("Insere um endereço de e-mail válido.")}};
+window.logout=async()=>{try{await markOffline()}catch(e){console.warn(e)}await endCall(false);await signOut(auth)};
+window.closePanel=id=>$(id).style.display="none";
+
+onAuthStateChanged(auth,async u=>{
+ me=u;$("login").style.display=u?"none":"block";$("app").style.display=u?"flex":"none";
+ if(!u){$("app").classList.remove("chat-open");if(stopChats)stopChats();if(stopMessages)stopMessages();if(stopIncoming)stopIncoming();if(stopTyping)stopTyping();if(stopChatPresence)stopChatPresence();cleanListeners();currentChat=null;currentChatData=null;return}
+ try{
+  const ur=userRef(u.uid),snap=await getDoc(ur);
+  if(!snap.exists())await setDoc(ur,{uid:u.uid,name:safeName(u),email:u.email,photo:u.photoURL||"",blocked:[],createdAt:serverTimestamp()});
+  $("greeting").textContent="Olá, "+safeName(u);
+  await presence();loadChats();searchUsers();listenIncoming();
+ }catch(e){say("Erro ao iniciar a conta. Verifica as regras e a configuração Firebase.") }
+});
+
+async function presence(){
+ presenceRef=dbref(rtdb,"presence/"+me.uid);
+ await set(presenceRef,{online:true,lastSeen:rtdbTimestamp(),name:safeName(me)});
+ // ServerValue.TIMESTAMP é resolvido no momento em que a desconexão ocorre.
+ await onDisconnect(presenceRef).set({online:false,lastSeen:rtdbTimestamp(),name:safeName(me)});
+}
+async function markOffline(){
+ if(!presenceRef&&me)presenceRef=dbref(rtdb,"presence/"+me.uid);
+ if(!presenceRef)return;
+ await set(presenceRef,{online:false,lastSeen:rtdbTimestamp(),name:safeName(me)});
+ await onDisconnect(presenceRef).cancel();
+}
+
+async function blockedEither(uid){
+ const [a,b]=await Promise.all([getDoc(userRef(me.uid)),getDoc(userRef(uid))]);
+ return (a.data()?.blocked||[]).includes(uid)||(b.data()?.blocked||[]).includes(me.uid);
+}
+window.showProfile=async()=>{
+ const s=await getDoc(userRef(me.uid));$("profileEmail").textContent=me.email;
+ $("profileName").value=s.data()?.name||safeName(me);$("profilePanel").style.display="flex";
+};
+window.saveProfile=async()=>{
+ const n=$("profileName").value.trim();if(!n)return say("Escreve o teu nome.");
+ try{
+  let photo="";const f=$("profilePhoto").files[0];
+  if(f){photo=await upCloud(f);}
+  await updateProfile(me,{displayName:n,photoURL:photo||me.photoURL||""});
+  await updateDoc(userRef(me.uid),{name:n,...(photo?{photo}:{})});
+  $("greeting").textContent="Olá, "+n;closePanel("profilePanel");say("Perfil atualizado.");
+ }catch(e){say("Erro ao guardar perfil. Confirma as regras do Firebase Storage.") }
+};
+
+window.searchUsers=async()=>{
+ if(!me)return;cleanListeners();const term=$("search").value.trim().toLowerCase(),box=$("people");box.innerHTML="";
+ try{
+  const [users,meSnap]=await Promise.all([getDocs(collection(db,"users")),getDoc(userRef(me.uid))]);
+  const blocked=meSnap.data()?.blocked||[];
+  for(const d of users.docs){
+   const u=d.data();if(u.uid===me.uid||!(u.name||u.email||"").toLowerCase().includes(term))continue;
+   const div=document.createElement("div");div.className="user";
+   const title=document.createElement("div");
+   if(u.photo){const avatar=document.createElement("img");avatar.className="avatar";avatar.src=u.photo;avatar.alt="Foto";title.append(avatar)}
+   const titleText=document.createElement("span");titleText.textContent=(blocked.includes(u.uid)?"🚫 ":"")+ (u.name||u.email||"Utilizador");title.append(titleText);
+   const status=document.createElement("div");status.className="small offline";status.textContent="A verificar…";
+   const actions=document.createElement("div");actions.className="actions";
+   const chat=document.createElement("button");chat.textContent="Chat";chat.onclick=()=>openPrivate(u.uid,u.name||u.email);
+   const block=document.createElement("button");block.textContent=blocked.includes(u.uid)?"Desbloquear":"Bloquear";block.style.background="#777";block.onclick=()=>toggleBlock(u.uid,blocked.includes(u.uid));
+   actions.append(chat,block);div.append(title,status,actions);box.append(div);
+   const pr=dbref(rtdb,"presence/"+u.uid),unsub=onValue(pr,s=>{const v=s.val();status.className=v?.online?"online":"offline";status.textContent=v?.online?"● Online":v?.lastSeen?"Visto por último: "+new Date(v.lastSeen).toLocaleString("pt"):"Offline"});
+   stopPresence.push(unsub);
+  }
+ }catch(e){box.textContent="Não foi possível carregar utilizadores. Verifica as regras do Firestore."}
+};
+async function toggleBlock(uid,blocked){
+ try{await updateDoc(userRef(me.uid),{blocked:blocked?arrayRemove(uid):arrayUnion(uid)});searchUsers();say(blocked?"Utilizador desbloqueado.":"Utilizador bloqueado.");}
+ catch(e){say("Não foi possível alterar o bloqueio.")}
+}
+window.blockUser=uid=>toggleBlock(uid,false);
+
+async function openPrivate(uid,name){
+ if(await blockedEither(uid)){say("Não podes iniciar conversa: uma das contas bloqueou a outra.");return}
+ const id=chatId(me.uid,uid);
+ await setDoc(chatRef(id),{id,type:"private",members:[me.uid,uid],names:{[me.uid]:safeName(me),[uid]:name},updatedAt:serverTimestamp()},{merge:true});
+ openChat(id,name);
+}
+window.loadChats=()=>{
+ if(!me)return;if(stopChats)stopChats();
+ stopChats=onSnapshot(query(collection(db,"chats"),where("members","array-contains",me.uid)),async snap=>{
+  const box=$("chatsList");box.innerHTML="";
+  for(const d of snap.docs){
+   const c=d.data(),otherId=c.type==="private"?c.members?.find(x=>x!==me.uid):null;
+   const name=c.type==="group"?c.name:(c.names?.[otherId]||"Conversa");
+   const item=document.createElement("div");item.className="user";
+   const top=document.createElement("div");top.style.display="flex";top.style.alignItems="center";
+   if(c.type==="private"&&otherId){
+    const us=await getDoc(userRef(otherId));const photo=us.data()?.photo;
+    if(photo){const img=document.createElement("img");img.className="avatar";img.src=photo;img.alt="";top.append(img)}
+   }
+   const label=document.createElement("b");label.textContent=(c.type==="group"?"👥 ":"💬 ")+name;top.append(label);it
